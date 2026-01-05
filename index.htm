@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: rgb(234, 234, 234);
+        }
+
+        input {
+            width: 200px;
+            height: 20px;
+        }
+
+        button {
+            background: green;
+            border: none;
+            color: white;
+            padding: 4px;
+        }
+
+        hr {
+            margin: 20px;
+        }
+
+        #profil {
+            background-color: white;
+            width: 300px;
+            height: 200px;
+            padding: 10px;
+            text-align: center;
+            margin: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Task-1</h1>
+    <input type="text" id="a" placeholder="Duzbucaqlinin eni">
+    <input type="text" id="b" placeholder="Duzbucaqlinin uzunlugu">
+    <button onclick="hesablap()">Perimetr</button>
+    <button onclick="hesablas()">Sahe</button>
+    <h3 id="ntc"></h3>
+
+    <script>
+        let a = document.getElementById('a')
+        let b = document.getElementById('b')
+        let ntc = document.getElementById('ntc')
+        function hesablap() {
+            ntc.innerHTML = eval((+ a.value + +b.value) * 2)
+        }
+        function hesablas() {
+            ntc.innerHTML = eval(a.value * b.value)
+        }
+
+    </script>
+    <hr>
+    <h1>Task-2</h1>
+    <input type="number" id="a1">
+    <select id="op">
+        <option>+</option>
+        <option>-</option>
+        <option>*</option>
+        <option>/</option>
+    </select>
+    <input type="number" id="a2">
+    <button onclick="hesabla()">Hesabla</button>
+    <h3 id="end"></h3>
+
+    <script>
+        let a1 = document.getElementById('a1')
+        let a2 = document.getElementById('a2')
+        let op = document.getElementById('op')
+        let end = document.getElementById('end')
+        function hesabla() {
+            end.innerHTML = eval(`${a1.value} ${op.value} ${a2.value}`)
+
+        }
+    </script>
+    <hr>
+    <h1>Task-3</h1>
+    <input type="text" id="b1" placeholder="Adinizi yazin">
+    <input type="text" id="b2" placeholder="Soyadinizi yazin">
+    <input type="text" id="b3" placeholder="Ixtisasinizi yazin">
+    <input type="text" id="b4" placeholder="Qrupunuzu yazin">
+    <button onclick="add()">Profile elave et</button>
+    <div id="profil">
+    </div>
+    <script>
+        let b1 = document.getElementById('b1')
+        let b2 = document.getElementById('b2')
+        let b3 = document.getElementById('b3')
+        let b4 = document.getElementById('b4')
+        function add() {
+            let profil = document.getElementById('profil')
+            profil.innerHTML = `
+            <h4>Profil</h4>
+        <p>Ad: ${b1.value}</p>
+        <p>Soyad: ${b2.value}</p>
+        <p>Ixtisas: ${b3.value}</p>
+        <p>Qrup: ${b4.value}</p>`
+
+
+        }
+
+    </script>
+    <hr>
+    <h1>Task-4</h1>
+    <input type="text" id="c1">
+    <button onclick="change()">
+        <=>
+    </button>
+    <input type="text" id="c2">
+
+
+    <script>
+        let c1 = document.getElementById('c1')
+        let c2 = document.getElementById('c2')
+        let c3 = " "
+        function change() {
+            c3 = c2.value
+            c2.value = c1.value
+            c1.value = c3
+
+        }
+    </script>
+    <hr>
+    <h1>Task-5</h1>
+    <input type="text" id="num1">
+    <input type="text" id="num2">
+    <input type="text" id="num3">
+    <button onclick="hesap()">Ok</button>
+    <h3 id="result"></h3>
+    <script>
+        let num1 = document.getElementById('num1')
+        let num2 = document.getElementById('num2')
+        let num3 = document.getElementById('num3')
+        let result = document.getElementById('result')
+        function hesap() {
+            let sum = +num1.value + +num2.value + +num3.value
+            let avg = (+num1.value + +num2.value + +num3.value) / 3
+            let hasil = num1.value * num2.value * num3.value
+            result.innerHTML = `Cem:${sum}
+            Orta:${avg}
+            Hasil:${hasil}`
+
+        }
+    </script>
+
+</body>
+
+</html>
